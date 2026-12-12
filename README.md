@@ -1,45 +1,41 @@
-# QuantumLearn AI — Frontend (React + TypeScript + Tailwind CSS)
+# QuantumLearn AI
 
-Phase 1 modular frontend for **QuantumLearn AI (SIH26140)**.
+QuantumLearn AI is an interactive quantum education and 3D visualization platform built for SIH26140. It combines React, TypeScript, Three.js, MediaPipe, FastAPI, computer vision, and local AI tools to create an immersive learning experience.
 
-## Folder Structure
+## Features
 
-```text
-frontend/
-├── src/
-│   ├── components/
-│   │   ├── dashboard/
-│   │   │   ├── DashboardView.tsx
-│   │   │   ├── ModuleOverviewGrid.tsx
-│   │   │   └── SystemHealthCard.tsx
-│   │   ├── layout/
-│   │   │   ├── AppShell.tsx
-│   │   │   ├── Sidebar.tsx
-│   │   │   └── TopHeader.tsx
-│   │   └── modules/
-│   │       └── ModulePlaceholderView.tsx
-│   ├── config/
-│   │   └── env.ts            # Public Vite env variables (no secrets)
-│   ├── data/
-│   │   └── modules.ts        # Default 9-module navigation catalog
-│   ├── hooks/
-│   │   └── useBackendHealth.ts
-│   ├── services/
-│   │   ├── apiClient.ts      # Typed fetch client with timeout & error handling
-│   │   └── healthService.ts
-│   ├── types/
-│   │   ├── health.ts
-│   │   └── module.ts
-│   ├── App.tsx
-│   ├── index.css
-│   └── main.tsx
-├── .env.example
-├── .env
-├── package.json
-└── vite.config.ts
-```
+- Complete 118-element periodic table
+- Interactive atomic and molecular 3D scenes
+- Universal element and custom object combinations
+- Live camera and MediaPipe hand-tracking holograms
+- Pinch, grab, drag, rotate and fist-gesture interaction
+- 3D object hierarchy, properties, linking and deletion
+- H₂, O₂ and H₂O molecular presets
+- GLB/GLTF model loading and scene fitting
+- Image upload and textured single-image 3D reconstruction
+- Local object detection, depth estimation and sparse reconstruction
+- Undo, redo, save and load
+- Gemini-backed AI quantum tutor
+- Responsive React and Tailwind interface
 
-## Setup & Run
+## Technology
+
+- React 19
+- TypeScript
+- Vite
+- Tailwind CSS
+- Three.js
+- MediaPipe Tasks Vision
+- TensorFlow.js
+- FastAPI
+- Uvicorn
+- OpenCV
+- MiDaS / local depth estimation
+- YOLO and CLIP-based object analysis
+
+## Setup
+
+### Frontend
 
 ```powershell
 cd frontend
@@ -47,4 +43,36 @@ npm install
 npm run dev
 ```
 
-Frontend runs at `http://127.0.0.1:5173` and connects to the FastAPI backend configured in `VITE_API_BASE_URL` (default: `http://127.0.0.1:8000/api/v1`).
+The frontend runs at `http://127.0.0.1:5173`.
+
+### Backend
+
+```powershell
+cd backend
+python -m venv .venv
+.\.venv\Scripts\python -m pip install -r requirements.txt
+.\.venv\Scripts\python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+```
+
+### Hologram and Scanner Service
+
+```powershell
+cd quantum_hologram_lab
+python -m venv .venv
+.\.venv\Scripts\python -m pip install -r requirements.txt
+.\.venv\Scripts\python -m uvicorn scanner_api:app --host 127.0.0.1 --port 8051
+```
+
+## Environment
+
+Create local environment files from the provided `.env.example` files. Never commit real API keys or credentials.
+
+Optional image-to-3D provider configuration:
+
+```dotenv
+IMAGE3D_PROVIDER=http
+IMAGE3D_API_URL=https://your-provider.example/generate
+IMAGE3D_API_KEY=your-provider-key
+```
+
+When no external provider is configured, the scanner generates a local textured depth-shell GLB. Hidden surfaces are estimated and should not be presented as physically measured.

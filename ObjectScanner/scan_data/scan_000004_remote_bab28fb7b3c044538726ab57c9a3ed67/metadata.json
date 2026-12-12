@@ -1,0 +1,14 @@
+{
+  "sessionId": "bab28fb7b3c044538726ab57c9a3ed67",
+  "folderName": "scan_000004_remote_bab28fb7b3c044538726ab57c9a3ed67",
+  "objectClass": "remote",
+  "yoloConfidence": 0.6625858396291733,
+  "createdAt": "2026-12-05T21:52:36.253854+00:00",
+  "updatedAt": "2026-12-05T21:52:36.253854+00:00",
+  "capturedViews": [],
+  "reconstructionStatus": "not_started",
+  "reconstructionMessage": null,
+  "reconstructionFile": null,
+  "pointCount": 0,
+  "viewsUsed": 0
+}

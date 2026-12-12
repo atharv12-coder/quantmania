@@ -1,0 +1,14 @@
+{
+  "sessionId": "b5e3f63b246c419f9913bf57bf91ce8f",
+  "folderName": "scan_000001_cell_phone_b5e3f63b246c419f9913bf57bf91ce8f",
+  "objectClass": "cell phone",
+  "yoloConfidence": 0.898356747853118,
+  "createdAt": "2026-12-05T21:35:47.116797+00:00",
+  "updatedAt": "2026-12-05T21:35:47.116797+00:00",
+  "capturedViews": [],
+  "reconstructionStatus": "not_started",
+  "reconstructionMessage": null,
+  "reconstructionFile": null,
+  "pointCount": 0,
+  "viewsUsed": 0
+}

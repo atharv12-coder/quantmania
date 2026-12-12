@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090b16">
+  <title>Quantum Hologram Lab — Mobile HUD</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      background: #090b16;
+      color: #f8fafc;
+      font-synthesis: none;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; background: radial-gradient(ellipse at top, #131629, #090b16 68%); }
+    main { width: min(100% - 1.25rem, 48rem); margin: 0 auto; padding: 1.25rem 0 2rem; }
+    h1 { margin: 0; font-size: clamp(1.35rem, 5vw, 2rem); letter-spacing: -.03em; }
+    p { color: #94a3b8; line-height: 1.5; }
+    .panel { margin-top: 1rem; padding: 1rem; border: 1px solid #29314b; border-radius: 1rem; background: #131629; }
+    .row { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem; }
+    button {
+      min-height: 2.75rem; padding: .65rem .9rem; border: 1px solid #334155; border-radius: .7rem;
+      background: #1e293b; color: #f8fafc; font: inherit; font-weight: 650; cursor: pointer; touch-action: manipulation;
+    }
+    button.primary { border-color: #38bdf8; background: #036b91; }
+    button:disabled { opacity: .48; cursor: not-allowed; }
+    button:focus-visible { outline: 3px solid #facc15; outline-offset: 2px; }
+    .status { display: flex; gap: .5rem; align-items: center; margin: .85rem 0 0; color: #94a3b8; }
+    .dot { width: .65rem; height: .65rem; border-radius: 50%; background: #64748b; }
+    .dot.online { background: #34d399; box-shadow: 0 0 1rem #34d399; }
+    .notice { min-height: 1.5rem; color: #facc15; overflow-wrap: anywhere; }
+    .stage { position: relative; overflow: hidden; min-height: 14rem; display: grid; place-items: center; background: #050711; border-radius: .75rem; touch-action: none; }
+    video { display: block; width: 100%; max-height: 58vh; object-fit: contain; transform: scaleX(-1); }
+    .stage-label { position: absolute; inset: auto .75rem .75rem; color: #bae6fd; font-size: .85rem; text-shadow: 0 1px 5px #000; pointer-events: none; }
+    .commands { display: grid; grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); gap: .55rem; margin-top: .75rem; }
+    pre { max-height: 14rem; overflow: auto; margin: .6rem 0 0; color: #bae6fd; font: .82rem/1.5 ui-monospace, SFMono-Regular, Consolas, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .small { font-size: .875rem; }
+    .hud-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; }
+    button.close-hologram { min-height: 2.5rem; padding: .5rem .7rem; border-color: #ec4899; background: #3b1029; color: #fbcfe8; white-space: nowrap; }
+    .closed-screen { width: min(100% - 1.25rem, 32rem); margin: 12vh auto 0; padding: 1.5rem; border: 1px solid #29314b; border-radius: 1rem; background: #131629; text-align: center; }
+    [hidden] { display: none !important; }
+    @media (prefers-reduced-motion: no-preference) {
+      button { transition: background-color .16s ease, border-color .16s ease, transform .16s ease; }
+      button:not(:disabled):active { transform: scale(.98); }
+    }
+  </style>
+</head>
+<body>
+  <main id="hologram">
+    <header class="hud-header">
+      <h1>Quantum Hologram Lab</h1>
+      <button id="closeHologram" class="close-hologram" type="button">✕ Close Hologram</button>
+    </header>
+    <p class="small">Connect this phone to the standalone lab to stream its camera and send touch controls.</p>
+
+    <section class="panel" aria-label="Connection and camera">
+      <div class="row">
+        <button id="connect" class="primary" type="button">Connect to lab</button>
+        <button id="camera" type="button" disabled>Start camera</button>
+        <button id="stopCamera" type="button" disabled>Stop camera</button>
+      </div>
+      <div class="status" role="status" aria-live="polite">
+        <span id="statusDot" class="dot"></span><span id="statusText">Not connected</span>
+      </div>
+      <p id="notice" class="notice small" role="alert"></p>
+      <div id="stage" class="stage" aria-label="Camera preview and touch control area">
+        <video id="video" autoplay muted playsinline aria-label="Mirrored camera preview"></video>
+        <span class="stage-label">Touch or drag here to send normalized pointer coordinates</span>
+      </div>
+      <p class="small">Camera frames are resized to at most 640 × 480 and sent as JPEG. Your browser asks before camera access begins.</p>
+    </section>
+
+    <section class="panel" aria-label="Hologram controls">
+      <strong>Quick controls</strong>
+      <div class="commands">
+        <button type="button" data-event="point">Point</button>
+        <button type="button" data-event="pinch">Pinch</button>
+        <button type="button" data-event="spread_zoom">Spread / zoom</button>
+        <button type="button" data-event="trigger_fission">Split U-235</button>
+        <button type="button" data-event="reassemble">Reassemble</button>
+        <button type="button" data-event="slingshot_fire">Fire</button>
+        <button type="button" data-event="clap_merge">Merge</button>
+        <button type="button" data-event="counter_clockwise_rewind">Rewind</button>
+        <button type="button" data-event="fist_lock">Lock position</button>
+      </div>
+    </section>
+
+    <section class="panel" aria-label="Lab telemetry">
+      <strong>Lab telemetry</strong>
+      <pre id="telemetry">Waiting for connection…</pre>
+    </section>
+  </main>
+
+  <section id="closedScreen" class="closed-screen" aria-label="Hologram closed" hidden>
+    <h1>Hologram closed</h1>
+    <p class="small">The camera and lab connection have been stopped.</p>
+    <button id="reopenHologram" class="primary" type="button">Reopen Hologram</button>
+  </section>
+
+  <script>
+    "use strict";
+    const hologram = document.querySelector("#hologram");
+    const closedScreen = document.querySelector("#closedScreen");
+    const closeHologramButton = document.querySelector("#closeHologram");
+    const reopenHologramButton = document.querySelector("#reopenHologram");
+    const connectButton = document.querySelector("#connect");
+    const cameraButton = document.querySelector("#camera");
+    const stopCameraButton = document.querySelector("#stopCamera");
+    const statusDot = document.querySelector("#statusDot");
+    const statusText = document.querySelector("#statusText");
+    const notice = document.querySelector("#notice");
+    const video = document.querySelector("#video");
+    const stage = document.querySelector("#stage");
+    const telemetry = document.querySelector("#telemetry");
+    const canvas = document.createElement("canvas");
+    const context = canvas.getContext("2d", { alpha: false });
+    let socket = null;
+    let cameraStream = null;
+    let frameTimer = null;
+    let isConnected = false;
+    let hologramOpen = true;
+
+    function showNotice(message) {
+      notice.textContent = message;
+    }
+
+    function setConnected(connected) {
+      isConnected = connected;
+      statusDot.classList.toggle("online", connected);
+      statusText.textContent = connected ? "Connected to the local lab" : "Not connected";
+      connectButton.textContent = connected ? "Disconnect" : "Connect to lab";
+      cameraButton.disabled = !connected || !navigator.mediaDevices?.getUserMedia;
+    }
+
+    function sendControl(event, x, y) {
+      if (!socket || socket.readyState !== WebSocket.OPEN || !isConnected) return;
+      const message = { type: "control", event };
+      if (Number.isFinite(x)) message.x = x;
+      if (Number.isFinite(y)) message.y = y;
+      socket.send(JSON.stringify(message));
+    }
+
+    function updateTelemetry(envelope) {
+      const payload = envelope && typeof envelope === "object" ? envelope.payload : null;
+      if (payload && typeof payload === "object") {
+        telemetry.textContent = JSON.stringify(payload, null, 2);
+      }
+    }
+
+    function stopCamera() {
+      if (frameTimer !== null) {
+        window.clearInterval(frameTimer);
+        frameTimer = null;
+      }
+      if (cameraStream) {
+        cameraStream.getTracks().forEach((track) => track.stop());
+        cameraStream = null;
+      }
+      video.srcObject = null;
+      stopCameraButton.disabled = true;
+      cameraButton.disabled = !isConnected;
+    }
+
+    function disconnect() {
+      stopCamera();
+      if (socket) {
+        socket.close();
+        socket = null;
+      }
+      setConnected(false);
+    }
+
+    function closeHologram() {
+      hologramOpen = false;
+      stopCamera();
+      disconnect();
+      hologram.hidden = true;
+      closedScreen.hidden = false;
+    }
+
+    closeHologramButton.addEventListener("click", closeHologram);
+    reopenHologramButton.addEventListener("click", () => {
+      hologramOpen = true;
+      closedScreen.hidden = true;
+      hologram.hidden = false;
+      showNotice("Reconnect to the lab to start a new camera session.");
+    });
+    window.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && !hologram.hidden) closeHologram();
+    });
+    window.addEventListener("pagehide", () => {
+      stopCamera();
+      if (socket) socket.close();
+    });
+
+    connectButton.addEventListener("click", () => {
+      if (socket && (socket.readyState === WebSocket.OPEN || socket.readyState === WebSocket.CONNECTING)) {
+        disconnect();
+        return;
+      }
+      let token;
+      try {
+        token = decodeURIComponent(window.location.hash.slice(1));
+      } catch {
+        showNotice("The session link is invalid. Reopen the link printed by the local lab.");
+        return;
+      }
+      if (token.length < 16) {
+        showNotice("This link has no valid session token. Open the private link printed by the local lab.");
+        return;
+      }
+      showNotice("");
+      const protocol = window.location.protocol === "https:" ? "wss:" : "ws:";
+      socket = new WebSocket(`${protocol}//${window.location.host}/ws`);
+      socket.addEventListener("open", () => {
+        socket.send(JSON.stringify({ type: "auth", token }));
+      });
+      socket.addEventListener("message", (event) => {
+        let message;
+        try {
+          message = JSON.parse(event.data);
+        } catch {
+          showNotice("The lab sent an unreadable response.");
+          return;
+        }
+        if (message.type === "ready") {
+          setConnected(true);
+          updateTelemetry(message.overlay);
+          telemetry.textContent = telemetry.textContent === "Waiting for connection…" ? "Connected. Waiting for lab telemetry…" : telemetry.textContent;
+        } else if (message.overlay) {
+          updateTelemetry(message.overlay);
+        } else if (message.type === "error") {
+          showNotice(message.message || "The lab rejected a message.");
+        }
+      });
+      socket.addEventListener("close", () => {
+        stopCamera();
+        setConnected(false);
+      });
+      socket.addEventListener("error", () => {
+        showNotice("Could not reach the local lab. Check that the server is running on this address.");
+      });
+    });
+
+    cameraButton.addEventListener("click", async () => {
+      if (!isConnected || !navigator.mediaDevices?.getUserMedia) {
+        showNotice("Camera access is unavailable in this browser.");
+        return;
+      }
+      if (!window.isSecureContext) {
+        showNotice("Phone camera access requires HTTPS on your Wi-Fi network. The touch controls can still be used over HTTP.");
+        return;
+      }
+      cameraButton.disabled = true;
+      let requestedStream = null;
+      try {
+        requestedStream = await navigator.mediaDevices.getUserMedia({
+          audio: false,
+          video: { facingMode: "environment", width: { ideal: 640 }, height: { ideal: 480 } }
+        });
+        if (!hologramOpen || !isConnected) {
+          requestedStream.getTracks().forEach((track) => track.stop());
+          return;
+        }
+        cameraStream = requestedStream;
+        video.srcObject = cameraStream;
+        await video.play();
+        if (!hologramOpen || !isConnected) {
+          stopCamera();
+          return;
+        }
+        cameraButton.disabled = true;
+        stopCameraButton.disabled = false;
+        showNotice("");
+        frameTimer = window.setInterval(() => {
+          if (!socket || socket.readyState !== WebSocket.OPEN || video.readyState < HTMLMediaElement.HAVE_CURRENT_DATA || socket.bufferedAmount > 1_000_000) return;
+          const scale = Math.min(1, 640 / video.videoWidth, 480 / video.videoHeight);
+          canvas.width = Math.max(1, Math.round(video.videoWidth * scale));
+          canvas.height = Math.max(1, Math.round(video.videoHeight * scale));
+          context.drawImage(video, 0, 0, canvas.width, canvas.height);
+          canvas.toBlob((blob) => {
+            if (blob && socket && socket.readyState === WebSocket.OPEN && blob.size <= 2 * 1024 * 1024) socket.send(blob);
+          }, "image/jpeg", 0.68);
+        }, 125);
+      } catch (error) {
+        requestedStream?.getTracks().forEach((track) => track.stop());
+        stopCamera();
+        if (!hologramOpen) return;
+        showNotice(error instanceof Error ? `Camera could not start: ${error.message}` : "Camera could not start.");
+      }
+    });
+
+    stopCameraButton.addEventListener("click", stopCamera);
+    document.querySelectorAll("[data-event]").forEach((button) => {
+      button.addEventListener("click", () => sendControl(button.dataset.event));
+    });
+
+    let activePointerId = null;
+    function sendPointer(eventName, pointerEvent) {
+      const bounds = stage.getBoundingClientRect();
+      const x = Math.min(1, Math.max(0, (pointerEvent.clientX - bounds.left) / bounds.width));
+      const y = Math.min(1, Math.max(0, (pointerEvent.clientY - bounds.top) / bounds.height));
+      sendControl(eventName, x, y);
+    }
+    stage.addEventListener("pointerdown", (event) => {
+      activePointerId = event.pointerId;
+      stage.setPointerCapture(event.pointerId);
+      sendPointer("touch_down", event);
+    });
+    stage.addEventListener("pointermove", (event) => {
+      if (event.pointerId === activePointerId) sendPointer("touch_move", event);
+    });
+    stage.addEventListener("pointerup", (event) => {
+      if (event.pointerId !== activePointerId) return;
+      sendPointer("touch_up", event);
+      activePointerId = null;
+    });
+    stage.addEventListener("pointercancel", () => { activePointerId = null; });
+  </script>
+</body>
+</html>

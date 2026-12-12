@@ -1,0 +1,80 @@
+{
+  "sessionId": "131f9f1845d74b30abeb2984d7be100f",
+  "scanId": "131f9f1845d74b30abeb2984d7be100f",
+  "folderName": "scan_001",
+  "objectFolderName": "mobile_phone",
+  "storagePath": "ObjectScanner/scan_data/mobile_phone/scan_001",
+  "objectClass": "mobile phone",
+  "yoloConfidence": 0.7070561647415161,
+  "createdAt": "2026-12-08T13:43:38.420543+00:00",
+  "scanDateTime": "2026-12-08T13:43:38.420543+00:00",
+  "updatedAt": "2026-12-08T13:44:15.588684+00:00",
+  "capturedViews": [
+    {
+      "angleId": "back-right",
+      "fileName": "back_right.jpg",
+      "imagePath": "ObjectScanner/scan_data/mobile_phone/scan_001/back_right.jpg",
+      "capturedAt": "2026-12-08T13:44:01.350730+00:00",
+      "width": 512,
+      "height": 512,
+      "sharpness": 125.79
+    },
+    {
+      "angleId": "back",
+      "fileName": "back.jpg",
+      "imagePath": "ObjectScanner/scan_data/mobile_phone/scan_001/back.jpg",
+      "capturedAt": "2026-12-08T13:44:09.546300+00:00",
+      "width": 512,
+      "height": 512,
+      "sharpness": 102.19
+    }
+  ],
+  "capturedViewNames": [
+    "back-right",
+    "back"
+  ],
+  "missingViewNames": [
+    "front",
+    "front-right",
+    "right",
+    "back-left",
+    "left",
+    "front-left",
+    "top",
+    "bottom"
+  ],
+  "imageFilePaths": [
+    "ObjectScanner/scan_data/mobile_phone/scan_001/back_right.jpg",
+    "ObjectScanner/scan_data/mobile_phone/scan_001/back.jpg"
+  ],
+  "captureStatus": "partial",
+  "lastCaptureStatus": "failed",
+  "lastCaptureAngle": "back-left",
+  "captureFailures": [
+    {
+      "angleId": "front",
+      "failedAt": "2026-12-08T13:43:44.343880+00:00",
+      "message": "The object detector has not recently confirmed this target. Keep it visible and try again."
+    },
+    {
+      "angleId": "front-right",
+      "failedAt": "2026-12-08T13:43:47.880838+00:00",
+      "message": "The object detector has not recently confirmed this target. Keep it visible and try again."
+    },
+    {
+      "angleId": "right",
+      "failedAt": "2026-12-08T13:43:53.437740+00:00",
+      "message": "The object detector has not recently confirmed this target. Keep it visible and try again."
+    },
+    {
+      "angleId": "back-left",
+      "failedAt": "2026-12-08T13:44:15.588684+00:00",
+      "message": "The object detector has not recently confirmed this target. Keep it visible and try again."
+    }
+  ],
+  "reconstructionStatus": "captured",
+  "reconstructionMessage": null,
+  "reconstructionFile": null,
+  "pointCount": 0,
+  "viewsUsed": 0
+}

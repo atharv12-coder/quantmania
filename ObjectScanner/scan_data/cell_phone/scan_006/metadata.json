@@ -1,0 +1,125 @@
+{
+  "sessionId": "58e1a22151924805bdd2b84521d4dc83",
+  "scanId": "58e1a22151924805bdd2b84521d4dc83",
+  "folderName": "scan_006",
+  "objectFolderName": "cell_phone",
+  "storagePath": "ObjectScanner/scan_data/cell_phone/scan_006",
+  "objectClass": "cell phone",
+  "yoloConfidence": 0.6518062871694565,
+  "createdAt": "2026-12-06T18:45:05.551429+00:00",
+  "scanDateTime": "2026-12-06T18:45:05.551429+00:00",
+  "updatedAt": "2026-12-06T18:46:54.426792+00:00",
+  "capturedViews": [
+    {
+      "angleId": "front",
+      "fileName": "front.jpg",
+      "imagePath": "ObjectScanner/scan_data/cell_phone/scan_006/front.jpg",
+      "capturedAt": "2026-12-06T18:45:19.355496+00:00",
+      "width": 512,
+      "height": 512,
+      "sharpness": 43.07
+    },
+    {
+      "angleId": "back-right",
+      "fileName": "back_right.jpg",
+      "imagePath": "ObjectScanner/scan_data/cell_phone/scan_006/back_right.jpg",
+      "capturedAt": "2026-12-06T18:46:07.462931+00:00",
+      "width": 512,
+      "height": 512,
+      "sharpness": 69.78
+    },
+    {
+      "angleId": "back-left",
+      "fileName": "back_left.jpg",
+      "imagePath": "ObjectScanner/scan_data/cell_phone/scan_006/back_left.jpg",
+      "capturedAt": "2026-12-06T18:45:48.198382+00:00",
+      "width": 512,
+      "height": 512,
+      "sharpness": 43.49
+    },
+    {
+      "angleId": "front-left",
+      "fileName": "front_left.jpg",
+      "imagePath": "ObjectScanner/scan_data/cell_phone/scan_006/front_left.jpg",
+      "capturedAt": "2026-12-06T18:46:40.600714+00:00",
+      "width": 512,
+      "height": 512,
+      "sharpness": 71.87
+    },
+    {
+      "angleId": "bottom",
+      "fileName": "bottom.jpg",
+      "imagePath": "ObjectScanner/scan_data/cell_phone/scan_006/bottom.jpg",
+      "capturedAt": "2026-12-06T18:46:22.765646+00:00",
+      "width": 512,
+      "height": 512,
+      "sharpness": 32.29
+    }
+  ],
+  "capturedViewNames": [
+    "front",
+    "back-right",
+    "back-left",
+    "front-left",
+    "bottom"
+  ],
+  "missingViewNames": [
+    "front-right",
+    "right",
+    "back",
+    "left",
+    "top"
+  ],
+  "imageFilePaths": [
+    "ObjectScanner/scan_data/cell_phone/scan_006/front.jpg",
+    "ObjectScanner/scan_data/cell_phone/scan_006/back_right.jpg",
+    "ObjectScanner/scan_data/cell_phone/scan_006/back_left.jpg",
+    "ObjectScanner/scan_data/cell_phone/scan_006/front_left.jpg",
+    "ObjectScanner/scan_data/cell_phone/scan_006/bottom.jpg"
+  ],
+  "captureStatus": "partial",
+  "lastCaptureStatus": "failed",
+  "lastCaptureAngle": "front-left",
+  "captureFailures": [
+    {
+      "angleId": "front-right",
+      "failedAt": "2026-12-06T18:45:33.985346+00:00",
+      "message": "The object detector has not recently confirmed this target. Keep it visible and try again."
+    },
+    {
+      "angleId": "right",
+      "failedAt": "2026-12-06T18:45:53.254499+00:00",
+      "message": "The object detector has not recently confirmed this target. Keep it visible and try again."
+    },
+    {
+      "angleId": "back",
+      "failedAt": "2026-12-06T18:46:12.956222+00:00",
+      "message": "The object detector has not recently confirmed this target. Keep it visible and try again."
+    },
+    {
+      "angleId": "left",
+      "failedAt": "2026-12-06T18:46:15.952479+00:00",
+      "message": "The object detector has not recently confirmed this target. Keep it visible and try again."
+    },
+    {
+      "angleId": "top",
+      "failedAt": "2026-12-06T18:46:33.210437+00:00",
+      "message": "The object detector has not recently confirmed this target. Keep it visible and try again."
+    },
+    {
+      "angleId": "front-left",
+      "failedAt": "2026-12-06T18:46:53.130131+00:00",
+      "message": "The object detector has not recently confirmed this target. Keep it visible and try again."
+    },
+    {
+      "angleId": "front-left",
+      "failedAt": "2026-12-06T18:46:54.426792+00:00",
+      "message": "The object detector has not recently confirmed this target. Keep it visible and try again."
+    }
+  ],
+  "reconstructionStatus": "captured",
+  "reconstructionMessage": null,
+  "reconstructionFile": null,
+  "pointCount": 0,
+  "viewsUsed": 0
+}

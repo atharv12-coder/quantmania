@@ -1,0 +1,65 @@
+{
+  "sessionId": "22b07b1b70f34513b4645b8a89401a25",
+  "scanId": "22b07b1b70f34513b4645b8a89401a25",
+  "folderName": "scan_002",
+  "objectFolderName": "cell_phone",
+  "storagePath": "ObjectScanner/scan_data/cell_phone/scan_002",
+  "objectClass": "cell phone",
+  "yoloConfidence": 0.7814787099581209,
+  "createdAt": "2026-12-05T22:06:58.984706+00:00",
+  "scanDateTime": "2026-12-05T22:06:58.984706+00:00",
+  "updatedAt": "2026-12-05T22:07:12.286668+00:00",
+  "capturedViews": [
+    {
+      "angleId": "front",
+      "fileName": "front.jpg",
+      "imagePath": "ObjectScanner/scan_data/cell_phone/scan_002/front.jpg",
+      "capturedAt": "2026-12-05T22:07:01.705522+00:00",
+      "width": 512,
+      "height": 512,
+      "sharpness": 86.12
+    },
+    {
+      "angleId": "front-right",
+      "fileName": "front_right.jpg",
+      "imagePath": "ObjectScanner/scan_data/cell_phone/scan_002/front_right.jpg",
+      "capturedAt": "2026-12-05T22:07:06.788805+00:00",
+      "width": 512,
+      "height": 512,
+      "sharpness": 73.87
+    }
+  ],
+  "capturedViewNames": [
+    "front",
+    "front-right"
+  ],
+  "missingViewNames": [
+    "right",
+    "back-right",
+    "back",
+    "back-left",
+    "left",
+    "front-left",
+    "top",
+    "bottom"
+  ],
+  "imageFilePaths": [
+    "ObjectScanner/scan_data/cell_phone/scan_002/front.jpg",
+    "ObjectScanner/scan_data/cell_phone/scan_002/front_right.jpg"
+  ],
+  "captureStatus": "partial",
+  "lastCaptureStatus": "failed",
+  "lastCaptureAngle": "right",
+  "captureFailures": [
+    {
+      "angleId": "right",
+      "failedAt": "2026-12-05T22:07:12.286668+00:00",
+      "message": "The object detector has not recently confirmed this target. Keep it visible and try again."
+    }
+  ],
+  "reconstructionStatus": "captured",
+  "reconstructionMessage": null,
+  "reconstructionFile": null,
+  "pointCount": 0,
+  "viewsUsed": 0
+}

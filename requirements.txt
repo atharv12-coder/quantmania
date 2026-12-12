@@ -1,12 +1,14 @@
-fastapi==0.165.0
-uvicorn[standard]==0.54.0
-pydantic-settings==2.16.3
-python-dotenv==1.2.4
-httpx==0.29.0
-pytest==9.2.0
-
-# Upcoming phases (uncomment/install when integrating quantum engine & PostgreSQL):
-# qiskit
-# qiskit-aer
-# sqlalchemy
-# psycopg[binary]
+numpy
+opencv-contrib-python==4.14.0.94
+mediapipe==1.2.3
+ultralytics
+scipy
+pygame-ce
+timm
+fastapi
+uvicorn[standard]
+websockets
+clip @ https://github.com/ultralytics/CLIP/archive/refs/heads/main.zip
+tqdm
+ftfy
+regex
